@@ -1,6 +1,7 @@
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer"; 
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -20,14 +21,14 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return (
+    return (
     <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
-      <body className="min-h-screen bg-coconut font-sans text-ink antialiased">
+      <body className="flex min-h-screen flex-col bg-coconut font-sans text-ink antialiased">
         <Navbar />
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
-        <footer className="mx-auto max-w-6xl px-4 pb-10 pt-4 text-sm text-ink/50 sm:px-6">
-          MealMate, built for ICT 2233 Web Application Development
-        </footer>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
