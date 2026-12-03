@@ -1,6 +1,54 @@
 @import "tailwindcss";
 
+/* MealMate palette – taken from a Sri Lankan kitchen */
+@theme {
+  --color-leaf: #1f4d3a;        /* curry leaf – primary */
+  --color-leaf-dark: #163a2b;
+  --color-leaf-soft: #e3eee6;
+  --color-turmeric: #f2b705;    /* highlights, "today" */
+  --color-turmeric-soft: #fdf3cf;
+  --color-chilli: #c8283c;      /* destructive actions only */
+  --color-chilli-soft: #fbe5e8;
+  --color-coconut: #f6f7f2;     /* page background */
+  --color-ink: #17201b;         /* text */
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
-  background-color: #fffaf3;
-  color: #111827;
+  background-color: var(--color-coconut);
+  color: var(--color-ink);
+}
+
+/* visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-turmeric);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* one entrance moment: today's plates settle onto the table */
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.plate-in {
+  animation: plate-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }

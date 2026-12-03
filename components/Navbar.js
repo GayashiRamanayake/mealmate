@@ -5,34 +5,37 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Today" },
+  { href: "/planner", label: "Week plan" },
   { href: "/recipes", label: "Recipes" },
-  { href: "/planner", label: "Meal Planner" },
-  { href: "/grocery", label: "Grocery List" },
+  { href: "/grocery", label: "Shopping list" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const linkClass = (href) =>
-    `block rounded-md px-3 py-2 text-sm font-medium ${
-      pathname === href
-        ? "bg-orange-50 text-orange-700"
-        : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-    }`;
+  const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="text-xl font-bold text-orange-600">
-          🍲 MealMate
+    <header className="bg-leaf text-white">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <Link href="/" className="font-display text-2xl font-extrabold tracking-tight">
+          mealmate<span className="text-turmeric">.</span>
         </Link>
 
-        <ul className="hidden gap-1 sm:flex">
+        <ul className="hidden items-center gap-6 sm:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={linkClass(l.href)}>
+              <Link
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={`border-b-2 pb-1 text-[15px] font-medium transition-colors ${
+                  isActive(l.href)
+                    ? "border-turmeric text-white"
+                    : "border-transparent text-white/70 hover:text-white"
+                }`}
+              >
                 {l.label}
               </Link>
             </li>
@@ -42,19 +45,26 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="rounded-md border border-gray-300 px-3 py-1.5 text-sm sm:hidden"
+          className="rounded-full border border-white/40 px-4 py-1.5 text-sm font-medium sm:hidden"
           aria-expanded={open}
-          aria-label="Toggle navigation menu"
+          aria-controls="mobile-menu"
         >
           {open ? "Close" : "Menu"}
         </button>
       </nav>
 
       {open && (
-        <ul className="space-y-1 border-t border-gray-200 px-4 py-2 sm:hidden">
+        <ul id="mobile-menu" className="border-t border-white/15 px-4 pb-4 pt-2 sm:hidden">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={linkClass(l.href)} onClick={() => setOpen(false)}>
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={`block rounded-lg px-3 py-2.5 font-medium ${
+                  isActive(l.href) ? "bg-white/10 text-turmeric" : "text-white/80"
+                }`}
+              >
                 {l.label}
               </Link>
             </li>

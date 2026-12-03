@@ -1,15 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import Alert from "@/components/Alert";
 import { apiRequest } from "@/lib/api";
-import { addDays, formatDay, formatRange, getMonday, toYMD } from "@/lib/dates";
+import { addDays, formatRange, getMonday, toYMD } from "@/lib/dates";
+import { recipeEmoji } from "@/lib/food";
 
 const MEAL_TYPES = [
-  { key: "breakfast", label: "Breakfast", icon: "🌅" },
-  { key: "lunch", label: "Lunch", icon: "☀️" },
-  { key: "dinner", label: "Dinner", icon: "🌙" },
+  { key: "breakfast", label: "Breakfast" },
+  { key: "lunch", label: "Lunch" },
+  { key: "dinner", label: "Dinner" },
 ];
 
 export default function PlannerPage() {
@@ -90,14 +90,14 @@ export default function PlannerPage() {
       } else if (data.added + data.updated === 0) {
         setMessage({
           type: "info",
-          text: "Your grocery list already covers this week's meals.",
-          link: { href: "/grocery", label: "View grocery list →" },
+          text: "Your shopping list already covers this week's meals.",
+          link: { href: "/grocery", label: "Open shopping list" },
         });
       } else {
         setMessage({
           type: "success",
-          text: `Grocery list updated: ${data.added} new item(s), ${data.updated} updated.`,
-          link: { href: "/grocery", label: "View grocery list →" },
+          text: `Shopping list updated: ${data.added} new item(s), ${data.updated} updated.`,
+          link: { href: "/grocery", label: "Open shopping list" },
         });
       }
     } catch (err) {
@@ -108,52 +108,46 @@ export default function PlannerPage() {
   }
 
   if (!weekStart) {
-    return <p className="text-gray-500">Loading planner...</p>;
+    return <p className="text-ink/60">Loading your week...</p>;
   }
 
   const todayStr = toYMD(new Date());
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
   const plannedCount = plans.length;
+  const isThisWeek = toYMD(weekStart) === toYMD(getMonday());
+  const navButton =
+    "rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-ink/10 hover:bg-leaf-soft";
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Weekly Meal Planner</h1>
-          <p className="text-sm text-gray-500">
-            {formatRange(weekStart)} · {plannedCount} of 21 meals planned
+          <h1 className="font-display text-4xl font-extrabold tracking-tight">Week plan</h1>
+          <p className="mt-1 text-ink/60">
+            {formatRange(weekStart)}, {plannedCount} of 21 meals planned
           </p>
         </div>
-
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setWeekStart(addDays(weekStart, -7))}
-            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50"
+            className={navButton}
+            aria-label="Previous week"
           >
-            ← Previous
+            ‹ Prev
           </button>
-          <button
-            type="button"
-            onClick={() => setWeekStart(getMonday())}
-            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50"
-          >
-            This week
-          </button>
+          {!isThisWeek && (
+            <button type="button" onClick={() => setWeekStart(getMonday())} className={navButton}>
+              This week
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setWeekStart(addDays(weekStart, 7))}
-            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50"
+            className={navButton}
+            aria-label="Next week"
           >
-            Next →
-          </button>
-          <button
-            type="button"
-            onClick={generateGroceryList}
-            disabled={generating || plannedCount === 0}
-            className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {generating ? "Generating..." : "🛒 Generate grocery list"}
+            Next ›
           </button>
         </div>
       </div>
@@ -164,8 +158,8 @@ export default function PlannerPage() {
         <Alert
           message={{
             type: "info",
-            text: "You have no recipes yet. Add a few recipes before planning meals.",
-            link: { href: "/recipes", label: "Go to Recipes →" },
+            text: "Add a few recipes first, then come back to fill in your week.",
+            link: { href: "/recipes", label: "Go to recipes" },
           }}
         />
       )}
@@ -177,45 +171,58 @@ export default function PlannerPage() {
           return (
             <section
               key={dateStr}
-              className={`rounded-xl border bg-white p-3 shadow-sm ${
-                isToday ? "border-orange-500 ring-2 ring-orange-100" : "border-gray-200"
-              }`}
+              aria-label={day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
+              className={`rounded-3xl p-3 ${isToday ? "bg-leaf text-white" : "bg-white ring-1 ring-ink/5"}`}
             >
-              <h2 className="mb-3 text-sm font-semibold">
-                {formatDay(day)}
-                {isToday && (
-                  <span className="ml-2 rounded bg-orange-100 px-1.5 py-0.5 text-xs text-orange-700">
-                    Today
-                  </span>
-                )}
-              </h2>
+              <div className="mb-3 flex items-baseline gap-2 px-1 lg:flex-col lg:gap-0">
+                <span className={`text-sm ${isToday ? "text-turmeric" : "text-ink/60"}`}>
+                  {isToday ? "Today" : day.toLocaleDateString("en-GB", { weekday: "long" })}
+                </span>
+                <span className="font-display text-2xl font-bold">
+                  {day.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                </span>
+              </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {MEAL_TYPES.map((meal) => {
                   const plan = findPlan(dateStr, meal.key);
                   const slot = `${dateStr}-${meal.key}`;
                   return (
-                    <div key={meal.key}>
+                    <div
+                      key={meal.key}
+                      className={`rounded-2xl p-2.5 ${
+                        plan
+                          ? isToday
+                            ? "bg-white text-ink"
+                            : "bg-leaf-soft"
+                          : isToday
+                            ? "border border-dashed border-white/40"
+                            : "border border-dashed border-ink/15"
+                      }`}
+                    >
                       <label
                         htmlFor={slot}
-                        className="mb-1 block text-xs font-medium text-gray-500"
+                        className={`flex items-center gap-1.5 text-xs font-semibold ${
+                          plan ? "text-ink/60" : isToday ? "text-white/70" : "text-ink/50"
+                        }`}
                       >
-                        {meal.icon} {meal.label}
+                        {plan && <span aria-hidden="true">{recipeEmoji(plan.recipe_title)}</span>}
+                        {meal.label}
                       </label>
                       <select
                         id={slot}
                         value={plan ? String(plan.recipe_id) : ""}
                         disabled={savingSlot === slot || recipes.length === 0}
                         onChange={(e) => handleSlotChange(dateStr, meal.key, e.target.value)}
-                        className={`w-full rounded-md border px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200 ${
-                          plan
-                            ? "border-orange-300 bg-orange-50 font-medium text-orange-800"
-                            : "border-gray-300 bg-white text-gray-500"
+                        className={`mt-1 w-full cursor-pointer truncate rounded-lg bg-transparent py-0.5 text-sm focus:outline-none ${
+                          plan ? "font-semibold text-ink" : isToday ? "text-white" : "text-ink/50"
                         }`}
                       >
-                        <option value="">— Not planned —</option>
+                        <option value="" className="text-ink">
+                          {plan ? "Remove meal" : "Choose a dish"}
+                        </option>
                         {recipes.map((r) => (
-                          <option key={r.id} value={r.id}>
+                          <option key={r.id} value={r.id} className="text-ink">
                             {r.title}
                           </option>
                         ))}
@@ -229,10 +236,22 @@ export default function PlannerPage() {
         })}
       </div>
 
-      <p className="mt-4 text-xs text-gray-500">
-        Tip: choose “— Not planned —” to remove a meal. When you are happy with the week, generate
-        your grocery list. <Link href="/grocery" className="underline">Open grocery list</Link>
-      </p>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-turmeric-soft px-6 py-5">
+        <div>
+          <p className="font-display text-lg font-bold">Ready to shop?</p>
+          <p className="text-ink/70">
+            Every ingredient from this week&apos;s meals goes on your shopping list, added up.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={generateGroceryList}
+          disabled={generating || plannedCount === 0}
+          className="rounded-full bg-turmeric px-6 py-3 font-semibold text-ink hover:bg-[#ffc71a] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {generating ? "Building list..." : "Build shopping list"}
+        </button>
+      </div>
     </div>
   );
 }

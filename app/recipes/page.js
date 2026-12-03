@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Alert from "@/components/Alert";
 import { apiRequest } from "@/lib/api";
 import { formatQty } from "@/lib/dates";
+import { recipeEmoji, recipeTint } from "@/lib/food";
 
 const emptyIngredient = { name: "", quantity: "", unit: "" };
 const emptyForm = {
@@ -15,28 +16,9 @@ const emptyForm = {
   ingredients: [{ ...emptyIngredient }],
 };
 
-// Pick a food emoji that matches the recipe title
-const EMOJI_RULES = [
-  [/curry|dhal|parippu|ambul/i, "🍛"],
-  [/rice|kiribath/i, "🍚"],
-  [/salad/i, "🥗"],
-  [/soup/i, "🍲"],
-  [/omelette|egg/i, "🍳"],
-  [/pasta|spaghetti|noodle/i, "🍝"],
-  [/pancake/i, "🥞"],
-  [/roti|bread/i, "🫓"],
-  [/fish|prawn/i, "🐟"],
-  [/chicken/i, "🍗"],
-  [/sambol|chutney/i, "🥥"],
-  [/smoothie|juice/i, "🥤"],
-];
-function recipeEmoji(title) {
-  const match = EMOJI_RULES.find(([pattern]) => pattern.test(title));
-  return match ? match[1] : "🍽️";
-}
-
 const inputClass =
-  "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200";
+  "w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-[15px] placeholder:text-ink/40 focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/20";
+const labelClass = "mb-1.5 block text-sm font-semibold";
 
 export default function RecipesPage() {
   const [recipes, setRecipes] = useState([]);
@@ -202,18 +184,22 @@ export default function RecipesPage() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Recipes</h1>
-          <p className="text-sm text-gray-500">Add, edit and organise the meals you cook.</p>
+          <h1 className="font-display text-4xl font-extrabold tracking-tight">Recipes</h1>
+          <p className="mt-1 text-ink/60">
+            {recipes.length === 0
+              ? "The dishes you cook, ready to drop into your week."
+              : `${recipes.length} dish${recipes.length === 1 ? "" : "es"} in your recipe box.`}
+          </p>
         </div>
         {!showForm && (
           <button
             type="button"
             onClick={openNewForm}
-            className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700"
+            className="rounded-full bg-leaf px-6 py-3 font-semibold text-white hover:bg-leaf-dark"
           >
-            + Add recipe
+            Add a recipe
           </button>
         )}
       </div>
@@ -224,146 +210,153 @@ export default function RecipesPage() {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="mb-8 space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+          className="mb-10 rounded-3xl bg-white p-6 ring-1 ring-ink/5 sm:p-8"
         >
-          <h2 className="text-lg font-semibold">{editingId ? "Edit recipe" : "New recipe"}</h2>
+          <h2 className="font-display text-2xl font-bold">
+            {editingId ? `Edit ${form.title || "recipe"}` : "New recipe"}
+          </h2>
 
-          <div>
-            <label htmlFor="title" className="mb-1 block text-sm font-medium">
-              Title <span className="text-red-500">*</span>
-            </label>
-            <input
-              id="title"
-              name="title"
-              value={form.title}
-              onChange={updateField}
-              placeholder="e.g. Chicken Curry"
-              className={inputClass}
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="description" className="mb-1 block text-sm font-medium">
-              Short description
-            </label>
-            <input
-              id="description"
-              name="description"
-              value={form.description}
-              onChange={updateField}
-              placeholder="e.g. Spicy Sri Lankan curry"
-              className={inputClass}
-            />
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="prep_time" className="mb-1 block text-sm font-medium">
-                Prep time (minutes)
-              </label>
-              <input
-                id="prep_time"
-                name="prep_time"
-                type="number"
-                min="0"
-                value={form.prep_time}
-                onChange={updateField}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label htmlFor="servings" className="mb-1 block text-sm font-medium">
-                Servings
-              </label>
-              <input
-                id="servings"
-                name="servings"
-                type="number"
-                min="1"
-                value={form.servings}
-                onChange={updateField}
-                className={inputClass}
-              />
-            </div>
-          </div>
-
-          <div>
-            <p className="mb-1 text-sm font-medium">Ingredients</p>
-            <div className="space-y-2">
-              {form.ingredients.map((ing, i) => (
-                <div key={i} className="grid grid-cols-12 gap-2">
+          <div className="mt-6 grid gap-5 lg:grid-cols-2">
+            <div className="space-y-5">
+              <div>
+                <label htmlFor="title" className={labelClass}>
+                  Recipe name <span className="text-chilli">*</span>
+                </label>
+                <input
+                  id="title"
+                  name="title"
+                  value={form.title}
+                  onChange={updateField}
+                  placeholder="Chicken Curry"
+                  className={inputClass}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="description" className={labelClass}>
+                  Short description
+                </label>
+                <input
+                  id="description"
+                  name="description"
+                  value={form.description}
+                  onChange={updateField}
+                  placeholder="Spicy Sri Lankan curry"
+                  className={inputClass}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="prep_time" className={labelClass}>
+                    Time (minutes)
+                  </label>
                   <input
-                    aria-label={`Ingredient ${i + 1} name`}
-                    placeholder="Name (e.g. Onion)"
-                    value={ing.name}
-                    onChange={(e) => updateIngredient(i, "name", e.target.value)}
-                    className={`${inputClass} col-span-12 sm:col-span-6`}
-                  />
-                  <input
-                    aria-label={`Ingredient ${i + 1} quantity`}
+                    id="prep_time"
+                    name="prep_time"
                     type="number"
                     min="0"
-                    step="any"
-                    placeholder="Qty"
-                    value={ing.quantity}
-                    onChange={(e) => updateIngredient(i, "quantity", e.target.value)}
-                    className={`${inputClass} col-span-4 sm:col-span-2`}
+                    value={form.prep_time}
+                    onChange={updateField}
+                    className={inputClass}
                   />
-                  <input
-                    aria-label={`Ingredient ${i + 1} unit`}
-                    placeholder="Unit (g, ml, pcs)"
-                    value={ing.unit}
-                    onChange={(e) => updateIngredient(i, "unit", e.target.value)}
-                    className={`${inputClass} col-span-6 sm:col-span-3`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeIngredientRow(i)}
-                    className="col-span-2 rounded-lg border border-gray-300 text-sm text-gray-500 hover:bg-red-50 hover:text-red-600 sm:col-span-1"
-                    aria-label={`Remove ingredient ${i + 1}`}
-                  >
-                    ✕
-                  </button>
                 </div>
-              ))}
+                <div>
+                  <label htmlFor="servings" className={labelClass}>
+                    Serves
+                  </label>
+                  <input
+                    id="servings"
+                    name="servings"
+                    type="number"
+                    min="1"
+                    value={form.servings}
+                    onChange={updateField}
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="instructions" className={labelClass}>
+                  Method
+                </label>
+                <textarea
+                  id="instructions"
+                  name="instructions"
+                  rows={6}
+                  value={form.instructions}
+                  onChange={updateField}
+                  placeholder={"1. Fry the onions\n2. Add the spices"}
+                  className={inputClass}
+                />
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={addIngredientRow}
-              className="mt-2 text-sm font-medium text-orange-700 hover:underline"
-            >
-              + Add ingredient
-            </button>
+
+            <fieldset className="rounded-2xl bg-coconut p-4 sm:p-5">
+              <legend className="sr-only">Ingredients</legend>
+              <p className="mb-1 font-semibold">Ingredients</p>
+              <p className="mb-4 text-sm text-ink/60">
+                These go straight onto your shopping list when the recipe is planned.
+              </p>
+              <div className="space-y-2">
+                {form.ingredients.map((ing, i) => (
+                  <div key={i} className="grid grid-cols-12 gap-2">
+                    <input
+                      aria-label={`Ingredient ${i + 1} name`}
+                      placeholder="Onion"
+                      value={ing.name}
+                      onChange={(e) => updateIngredient(i, "name", e.target.value)}
+                      className={`${inputClass} col-span-12 sm:col-span-6`}
+                    />
+                    <input
+                      aria-label={`Ingredient ${i + 1} quantity`}
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="2"
+                      value={ing.quantity}
+                      onChange={(e) => updateIngredient(i, "quantity", e.target.value)}
+                      className={`${inputClass} col-span-4 sm:col-span-2`}
+                    />
+                    <input
+                      aria-label={`Ingredient ${i + 1} unit`}
+                      placeholder="pcs"
+                      value={ing.unit}
+                      onChange={(e) => updateIngredient(i, "unit", e.target.value)}
+                      className={`${inputClass} col-span-6 sm:col-span-3`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removeIngredientRow(i)}
+                      className="col-span-2 rounded-xl text-ink/40 hover:bg-chilli-soft hover:text-chilli sm:col-span-1"
+                      aria-label={`Remove ingredient ${i + 1}`}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={addIngredientRow}
+                className="mt-3 rounded-full border border-dashed border-leaf/40 px-4 py-1.5 text-sm font-semibold text-leaf hover:bg-leaf-soft"
+              >
+                + Another ingredient
+              </button>
+            </fieldset>
           </div>
 
-          <div>
-            <label htmlFor="instructions" className="mb-1 block text-sm font-medium">
-              Instructions
-            </label>
-            <textarea
-              id="instructions"
-              name="instructions"
-              rows={4}
-              value={form.instructions}
-              onChange={updateField}
-              placeholder="Step-by-step cooking instructions"
-              className={inputClass}
-            />
-          </div>
-
-          <div className="flex gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-orange-600 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
+              className="rounded-full bg-leaf px-6 py-3 font-semibold text-white hover:bg-leaf-dark disabled:opacity-50"
             >
               {saving ? "Saving..." : editingId ? "Save changes" : "Add recipe"}
             </button>
             <button
               type="button"
               onClick={closeForm}
-              className="rounded-lg border border-gray-300 px-5 py-2 text-sm font-medium hover:bg-gray-50"
+              className="rounded-full px-6 py-3 font-semibold text-ink/70 hover:bg-coconut"
             >
               Cancel
             </button>
@@ -373,96 +366,118 @@ export default function RecipesPage() {
 
       {/* ---------- Recipe list ---------- */}
       {recipes.length > 0 && (
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search recipes..."
-          aria-label="Search recipes"
-          className={`${inputClass} mb-4 max-w-sm`}
-        />
+        <div className="mb-6 max-w-sm">
+          <label htmlFor="search" className="sr-only">
+            Search recipes
+          </label>
+          <input
+            id="search"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by name"
+            className={`${inputClass} rounded-full px-5`}
+          />
+        </div>
       )}
 
       {loading ? (
-        <p className="text-gray-500">Loading recipes...</p>
+        <p className="text-ink/60">Loading recipes...</p>
       ) : recipes.length === 0 ? (
-        <div className="rounded-xl border-2 border-dashed border-gray-300 p-10 text-center">
-          <p className="text-4xl">📖</p>
-          <p className="mt-2 font-medium">No recipes yet</p>
-          <p className="text-sm text-gray-500">Add your first recipe to start planning meals.</p>
+        <div className="rounded-3xl border-2 border-dashed border-ink/15 px-6 py-14 text-center">
+          <p className="text-5xl" aria-hidden="true">🍽️</p>
+          <p className="mt-3 font-display text-xl font-bold">Your recipe box is empty</p>
+          <p className="mt-1 text-ink/60">Add a dish you cook often, then plan it into your week.</p>
+          <button
+            type="button"
+            onClick={openNewForm}
+            className="mt-5 rounded-full bg-leaf px-6 py-3 font-semibold text-white hover:bg-leaf-dark"
+          >
+            Add your first recipe
+          </button>
         </div>
       ) : filtered.length === 0 ? (
-        <p className="text-gray-500">No recipes match “{search}”.</p>
+        <p className="text-ink/60">No recipe names contain “{search}”.</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((r) => (
-            <article
-              key={r.id}
-              className="flex flex-col rounded-xl border border-gray-200 border-t-4 border-t-orange-400 bg-white p-5 shadow-sm transition hover:shadow-md"
-            >
-              <div className="flex items-start gap-3">
-                <span className="text-3xl" aria-hidden="true">
-                  {recipeEmoji(r.title)}
-                </span>
-                <h3 className="text-lg font-semibold leading-snug">{r.title}</h3>
-              </div>
-              {r.description && <p className="mt-1 text-sm text-gray-600">{r.description}</p>}
-              <div className="mt-3 flex gap-4 text-xs text-gray-500">
-                <span>⏱ {r.prep_time || 0} min</span>
-                <span>🍽 {r.servings} serving{r.servings === 1 ? "" : "s"}</span>
-              </div>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((r) => {
+            const open = expanded?.id === r.id;
+            return (
+              <li key={r.id} className="flex flex-col rounded-3xl bg-white p-5 ring-1 ring-ink/5">
+                <div className="flex items-start gap-4">
+                  <div
+                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-3xl ring-4 ring-coconut ${recipeTint(r.title)}`}
+                    aria-hidden="true"
+                  >
+                    {recipeEmoji(r.title)}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-bold leading-snug">{r.title}</h3>
+                    <p className="mt-1 text-sm text-ink/60">
+                      {r.prep_time || 0} min, serves {r.servings}
+                    </p>
+                  </div>
+                </div>
+                {r.description && <p className="mt-4 text-[15px] text-ink/80">{r.description}</p>}
 
-              {expanded?.id === r.id && (
-                <div className="mt-4 space-y-3 border-t border-gray-100 pt-3 text-sm">
-                  <div>
-                    <p className="font-medium">Ingredients</p>
-                    {expanded.ingredients.length === 0 ? (
-                      <p className="text-gray-500">No ingredients added.</p>
-                    ) : (
-                      <ul className="mt-1 list-inside list-disc text-gray-700">
-                        {expanded.ingredients.map((i) => (
-                          <li key={i.id}>
-                            {formatQty(i.quantity)} {i.unit} {i.name}
-                          </li>
-                        ))}
-                      </ul>
+                {open && (
+                  <div className="mt-4 space-y-4 rounded-2xl bg-coconut p-4 text-[15px]">
+                    <div>
+                      <p className="font-semibold">Ingredients</p>
+                      {expanded.ingredients.length === 0 ? (
+                        <p className="text-ink/60">None added yet.</p>
+                      ) : (
+                        <ul className="mt-1.5 space-y-1">
+                          {expanded.ingredients.map((i) => (
+                            <li key={i.id} className="flex justify-between gap-3">
+                              <span>{i.name}</span>
+                              <span className="text-ink/60">
+                                {formatQty(i.quantity)} {i.unit}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    {expanded.instructions && (
+                      <div>
+                        <p className="font-semibold">Method</p>
+                        <p className="mt-1.5 whitespace-pre-line leading-relaxed text-ink/80">
+                          {expanded.instructions}
+                        </p>
+                      </div>
                     )}
                   </div>
-                  {expanded.instructions && (
-                    <div>
-                      <p className="font-medium">Instructions</p>
-                      <p className="mt-1 whitespace-pre-line text-gray-700">{expanded.instructions}</p>
-                    </div>
-                  )}
-                </div>
-              )}
+                )}
 
-              <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                <button
-                  type="button"
-                  onClick={() => toggleDetails(r.id)}
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium hover:bg-gray-50"
-                >
-                  {expanded?.id === r.id ? "Hide details" : "View details"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openEditForm(r.id)}
-                  className="rounded-md border border-orange-300 px-3 py-1.5 text-xs font-medium text-orange-700 hover:bg-orange-50"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(r)}
-                  className="rounded-md border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
-                >
-                  Delete
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="mt-auto flex flex-wrap gap-1 pt-5 text-sm font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => toggleDetails(r.id)}
+                    aria-expanded={open}
+                    className="rounded-full px-3 py-1.5 text-leaf hover:bg-leaf-soft"
+                  >
+                    {open ? "Hide recipe" : "View recipe"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openEditForm(r.id)}
+                    className="rounded-full px-3 py-1.5 text-ink/70 hover:bg-coconut"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(r)}
+                    className="ml-auto rounded-full px-3 py-1.5 text-chilli hover:bg-chilli-soft"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </div>
   );

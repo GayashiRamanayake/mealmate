@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const styles = {
-  success: "border-orange-200 bg-orange-50 text-orange-800",
-  error: "border-red-200 bg-red-50 text-red-800",
-  info: "border-blue-200 bg-blue-50 text-blue-800",
+  success: "border-leaf/20 bg-leaf-soft text-leaf-dark",
+  error: "border-chilli/25 bg-chilli-soft text-chilli",
+  info: "border-turmeric/40 bg-turmeric-soft text-ink",
 };
 
 // message = { type: "success" | "error" | "info", text: string, link?: { href, label } }
@@ -12,24 +12,29 @@ export default function Alert({ message, onClose }) {
 
   return (
     <div
-      role="alert"
-      className={`mb-4 flex items-start justify-between gap-4 rounded-lg border px-4 py-3 text-sm ${
+      role={message.type === "error" ? "alert" : "status"}
+      className={`mb-6 flex items-start justify-between gap-4 rounded-xl border px-4 py-3 text-[15px] ${
         styles[message.type] || styles.info
       }`}
     >
-      <span>
+      <p>
         {message.text}
         {message.link && (
           <>
             {" "}
-            <Link href={message.link.href} className="font-semibold underline">
+            <Link href={message.link.href} className="font-semibold underline underline-offset-2">
               {message.link.label}
             </Link>
           </>
         )}
-      </span>
+      </p>
       {onClose && (
-        <button type="button" onClick={onClose} aria-label="Dismiss message" className="opacity-60 hover:opacity-100">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Dismiss message"
+          className="shrink-0 rounded-full px-1.5 opacity-60 hover:opacity-100"
+        >
           ✕
         </button>
       )}
