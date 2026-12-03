@@ -1,10 +1,7 @@
 import { NextResponse, connection } from "next/server";
 import pool from "@/lib/db";
+import { parseId } from "@/lib/validate";
 
-function parseId(id) {
-  const num = Number(id);
-  return Number.isInteger(num) && num > 0 ? num : null;
-}
 
 // GET /api/recipes/:id  → one recipe with its ingredients
 export async function GET(request, { params }) {
