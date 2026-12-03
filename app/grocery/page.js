@@ -102,15 +102,20 @@ export default function GroceryPage() {
         method: "POST",
         body: { start: toYMD(getMonday()) },
       });
-      setMessage(
-        data.created === 0
-          ? {
-              type: "info",
-              text: "No planned meals with ingredients this week.",
-              link: { href: "/planner", label: "Plan meals →" },
-            }
-          : { type: "success", text: `${data.created} item(s) added from this week's meal plan.` }
-      );
+      if (data.total === 0) {
+        setMessage({
+          type: "info",
+          text: "No planned meals with ingredients this week.",
+          link: { href: "/planner", label: "Plan meals →" },
+        });
+      } else if (data.added + data.updated === 0) {
+        setMessage({ type: "info", text: "Your list already covers this week's meal plan." });
+      } else {
+        setMessage({
+          type: "success",
+          text: `List updated from this week's plan: ${data.added} new, ${data.updated} updated.`,
+        });
+      }
       loadItems();
     } catch (err) {
       setMessage({ type: "error", text: err.message });
@@ -171,7 +176,7 @@ export default function GroceryPage() {
           onClick={generateFromThisWeek}
           className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700"
         >
-          🛒 Add from this week&apos;s plan
+          🛒 Sync with this week&apos;s plan
         </button>
       </div>
 

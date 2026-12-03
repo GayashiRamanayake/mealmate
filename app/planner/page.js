@@ -82,15 +82,21 @@ export default function PlannerPage() {
         method: "POST",
         body: { start: toYMD(weekStart) },
       });
-      if (data.created === 0) {
+      if (data.total === 0) {
         setMessage({
           type: "info",
           text: "No ingredients found. Plan some meals whose recipes have ingredients first.",
         });
+      } else if (data.added + data.updated === 0) {
+        setMessage({
+          type: "info",
+          text: "Your grocery list already covers this week's meals.",
+          link: { href: "/grocery", label: "View grocery list →" },
+        });
       } else {
         setMessage({
           type: "success",
-          text: `${data.created} item${data.created === 1 ? "" : "s"} added to your grocery list.`,
+          text: `Grocery list updated: ${data.added} new item(s), ${data.updated} updated.`,
           link: { href: "/grocery", label: "View grocery list →" },
         });
       }
