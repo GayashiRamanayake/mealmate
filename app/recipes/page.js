@@ -15,8 +15,28 @@ const emptyForm = {
   ingredients: [{ ...emptyIngredient }],
 };
 
+// Pick a food emoji that matches the recipe title
+const EMOJI_RULES = [
+  [/curry|dhal|parippu|ambul/i, "🍛"],
+  [/rice|kiribath/i, "🍚"],
+  [/salad/i, "🥗"],
+  [/soup/i, "🍲"],
+  [/omelette|egg/i, "🍳"],
+  [/pasta|spaghetti|noodle/i, "🍝"],
+  [/pancake/i, "🥞"],
+  [/roti|bread/i, "🫓"],
+  [/fish|prawn/i, "🐟"],
+  [/chicken/i, "🍗"],
+  [/sambol|chutney/i, "🥥"],
+  [/smoothie|juice/i, "🥤"],
+];
+function recipeEmoji(title) {
+  const match = EMOJI_RULES.find(([pattern]) => pattern.test(title));
+  return match ? match[1] : "🍽️";
+}
+
 const inputClass =
-  "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200";
+  "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200";
 
 export default function RecipesPage() {
   const [recipes, setRecipes] = useState([]);
@@ -191,7 +211,7 @@ export default function RecipesPage() {
           <button
             type="button"
             onClick={openNewForm}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700"
           >
             + Add recipe
           </button>
@@ -311,7 +331,7 @@ export default function RecipesPage() {
             <button
               type="button"
               onClick={addIngredientRow}
-              className="mt-2 text-sm font-medium text-emerald-700 hover:underline"
+              className="mt-2 text-sm font-medium text-orange-700 hover:underline"
             >
               + Add ingredient
             </button>
@@ -336,7 +356,7 @@ export default function RecipesPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="rounded-lg bg-orange-600 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
             >
               {saving ? "Saving..." : editingId ? "Save changes" : "Add recipe"}
             </button>
@@ -378,9 +398,14 @@ export default function RecipesPage() {
           {filtered.map((r) => (
             <article
               key={r.id}
-              className="flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+              className="flex flex-col rounded-xl border border-gray-200 border-t-4 border-t-orange-400 bg-white p-5 shadow-sm transition hover:shadow-md"
             >
-              <h3 className="text-lg font-semibold">{r.title}</h3>
+              <div className="flex items-start gap-3">
+                <span className="text-3xl" aria-hidden="true">
+                  {recipeEmoji(r.title)}
+                </span>
+                <h3 className="text-lg font-semibold leading-snug">{r.title}</h3>
+              </div>
               {r.description && <p className="mt-1 text-sm text-gray-600">{r.description}</p>}
               <div className="mt-3 flex gap-4 text-xs text-gray-500">
                 <span>⏱ {r.prep_time || 0} min</span>
@@ -423,7 +448,7 @@ export default function RecipesPage() {
                 <button
                   type="button"
                   onClick={() => openEditForm(r.id)}
-                  className="rounded-md border border-emerald-300 px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
+                  className="rounded-md border border-orange-300 px-3 py-1.5 text-xs font-medium text-orange-700 hover:bg-orange-50"
                 >
                   Edit
                 </button>

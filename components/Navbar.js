@@ -18,15 +18,15 @@ export default function Navbar() {
   const linkClass = (href) =>
     `block rounded-md px-3 py-2 text-sm font-medium ${
       pathname === href
-        ? "bg-emerald-50 text-emerald-700"
+        ? "bg-orange-50 text-orange-700"
         : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
     }`;
 
   return (
     <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="text-xl font-bold text-emerald-600">
-          🥗 MealMate
+        <Link href="/" className="text-xl font-bold text-orange-600">
+          🍲 MealMate
         </Link>
 
         <ul className="hidden gap-1 sm:flex">

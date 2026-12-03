@@ -27,16 +27,16 @@ const features = [
 export default function Home() {
   return (
     <div className="space-y-10">
-      <section className="rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 px-6 py-12 text-white shadow-sm sm:px-10">
+      <section className="rounded-2xl bg-gradient-to-br from-orange-600 to-rose-600 px-6 py-12 text-white shadow-sm sm:px-10">
         <h1 className="text-3xl font-bold sm:text-4xl">Plan your meals. Shop smarter.</h1>
-        <p className="mt-3 max-w-xl text-emerald-50">
+        <p className="mt-3 max-w-xl text-orange-50">
           MealMate helps you organise recipes, plan a full week of meals and turn that plan
           into a ready-made grocery list.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/planner"
-            className="rounded-lg bg-white px-5 py-2.5 font-semibold text-emerald-700 hover:bg-emerald-50"
+            className="rounded-lg bg-white px-5 py-2.5 font-semibold text-orange-700 hover:bg-orange-50"
           >
             Start planning
           </Link>
@@ -56,15 +56,15 @@ export default function Home() {
             <Link
               key={f.href}
               href={f.href}
-              className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
+              className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-orange-400 hover:shadow-md"
             >
               <div className="text-3xl">{f.icon}</div>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-emerald-600">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-orange-600">
                 Step {i + 1}
               </p>
               <h3 className="mt-1 text-lg font-semibold">{f.title}</h3>
               <p className="mt-2 text-sm text-gray-600">{f.text}</p>
-              <p className="mt-4 text-sm font-medium text-emerald-700 group-hover:underline">
+              <p className="mt-4 text-sm font-medium text-orange-700 group-hover:underline">
                 {f.action} →
               </p>
             </Link>

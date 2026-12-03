@@ -8,7 +8,7 @@ import { formatQty, getMonday, toYMD } from "@/lib/dates";
 
 const emptyItem = { name: "", quantity: "", unit: "" };
 const inputClass =
-  "rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200";
+  "rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200";
 
 export default function GroceryPage() {
   const [items, setItems] = useState([]);
@@ -133,7 +133,7 @@ export default function GroceryPage() {
           checked={done}
           onChange={() => toggleBought(item)}
           aria-label={`Mark ${item.name} as ${done ? "not bought" : "bought"}`}
-          className="h-5 w-5 accent-emerald-600"
+          className="h-5 w-5 accent-orange-600"
         />
         <span className={`flex-1 text-sm ${done ? "text-gray-400 line-through" : ""}`}>
           <span className="font-medium">{item.name}</span>
@@ -169,7 +169,7 @@ export default function GroceryPage() {
         <button
           type="button"
           onClick={generateFromThisWeek}
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+          className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700"
         >
           🛒 Add from this week&apos;s plan
         </button>
@@ -177,7 +177,7 @@ export default function GroceryPage() {
 
       {items.length > 0 && (
         <div className="mb-6 h-2 overflow-hidden rounded-full bg-gray-200" aria-hidden="true">
-          <div className="h-full bg-emerald-500 transition-all" style={{ width: `${progress}%` }} />
+          <div className="h-full bg-orange-500 transition-all" style={{ width: `${progress}%` }} />
         </div>
       )}
 
@@ -211,7 +211,7 @@ export default function GroceryPage() {
         <button
           type="submit"
           disabled={adding}
-          className="rounded-lg border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+          className="rounded-lg border border-orange-600 px-4 py-2 text-sm font-semibold text-orange-700 hover:bg-orange-50 disabled:opacity-50"
         >
           {adding ? "Adding..." : "Add"}
         </button>
@@ -225,7 +225,7 @@ export default function GroceryPage() {
           <p className="mt-2 font-medium">Nothing on your list</p>
           <p className="text-sm text-gray-500">
             Add items above, or generate them from your{" "}
-            <Link href="/planner" className="font-medium text-emerald-700 underline">
+            <Link href="/planner" className="font-medium text-orange-700 underline">
               meal plan
             </Link>
             .

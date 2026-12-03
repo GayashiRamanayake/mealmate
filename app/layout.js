@@ -9,7 +9,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-gray-50 text-gray-900 antialiased">
+      <body className="min-h-screen bg-[#fffaf3] text-gray-900 antialiased">
         <Navbar />
         <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">{children}</main>
         <footer className="py-6 text-center text-xs text-gray-400">

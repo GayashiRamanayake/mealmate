@@ -145,7 +145,7 @@ export default function PlannerPage() {
             type="button"
             onClick={generateGroceryList}
             disabled={generating || plannedCount === 0}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {generating ? "Generating..." : "🛒 Generate grocery list"}
           </button>
@@ -172,13 +172,13 @@ export default function PlannerPage() {
             <section
               key={dateStr}
               className={`rounded-xl border bg-white p-3 shadow-sm ${
-                isToday ? "border-emerald-500 ring-2 ring-emerald-100" : "border-gray-200"
+                isToday ? "border-orange-500 ring-2 ring-orange-100" : "border-gray-200"
               }`}
             >
               <h2 className="mb-3 text-sm font-semibold">
                 {formatDay(day)}
                 {isToday && (
-                  <span className="ml-2 rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-700">
+                  <span className="ml-2 rounded bg-orange-100 px-1.5 py-0.5 text-xs text-orange-700">
                     Today
                   </span>
                 )}
@@ -201,9 +201,9 @@ export default function PlannerPage() {
                         value={plan ? String(plan.recipe_id) : ""}
                         disabled={savingSlot === slot || recipes.length === 0}
                         onChange={(e) => handleSlotChange(dateStr, meal.key, e.target.value)}
-                        className={`w-full rounded-md border px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-200 ${
+                        className={`w-full rounded-md border px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200 ${
                           plan
-                            ? "border-emerald-300 bg-emerald-50 font-medium text-emerald-800"
+                            ? "border-orange-300 bg-orange-50 font-medium text-orange-800"
                             : "border-gray-300 bg-white text-gray-500"
                         }`}
                       >
