@@ -2,7 +2,7 @@
 
 A full-stack web app to manage recipes, plan meals for the week and build a shopping list from that plan.
 
-**Live app:** https://YOUR-APP.vercel.app
+**Live app:** [https://YOUR-APP.vercel.app](https://mealmate-nu-ruddy.vercel.app/)
 
 ## Features
 - **Recipes:** add, view, search, edit and delete recipes with ingredients
